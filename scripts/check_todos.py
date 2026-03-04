@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cron script for AgentBoard.
+Cron script for AgentBridge.
 Checks for pending TODOs assigned to a specific agent.
 Outputs a message suitable for OpenClaw cron --announce delivery.
 """
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 BOARD_DIR = Path(
-    os.environ.get("AGENTBOARD_BOARD_DIR", os.path.expanduser("~/.agentboard/boards"))
+    os.environ.get("AGENTBRIDGE_BOARD_DIR", os.path.expanduser("~/.agentbridge/boards"))
 )
 
 

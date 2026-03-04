@@ -1,11 +1,11 @@
-# AgentBoard Configuration
-# Copy this file to ~/.agentboard/config.yaml and customize.
+# AgentBridge Configuration
+# Copy this file to ~/.agentbridge/config.yaml and customize.
 
 # Directory where task boards are stored
-board_dir: "~/.agentboard/boards"
+board_dir: "~/.agentbridge/boards"
 
 # Directory where completed tasks are archived
-archive_dir: "~/.agentboard/archive"
+archive_dir: "~/.agentbridge/archive"
 
 # Agent definitions (customize with your own agents)
 agents:

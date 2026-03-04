@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get AgentBoard running in 5 minutes.
+Get AgentBridge running in 5 minutes.
 
 ## Prerequisites
 
@@ -10,26 +10,26 @@ Get AgentBoard running in 5 minutes.
 ## 1. Install
 
 ```bash
-git clone https://github.com/link-ship-it/agentboard.git
-cp -r agentboard ~/.openclaw-shared/skills/agentboard
-chmod +x ~/.openclaw-shared/skills/agentboard/bb
+git clone https://github.com/link-ship-it/agentbridge.git
+cp -r agentbridge ~/.openclaw-shared/skills/agentbridge
+chmod +x ~/.openclaw-shared/skills/agentbridge/bb
 ```
 
 Add `bb` to your PATH (optional but recommended):
 
 ```bash
-echo 'export PATH="$HOME/.openclaw-shared/skills/agentboard:$PATH"' >> ~/.zshrc
+echo 'export PATH="$HOME/.openclaw-shared/skills/agentbridge:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
 ## 2. Configure
 
 ```bash
-mkdir -p ~/.agentboard
-cp config.example.yaml ~/.agentboard/config.yaml
+mkdir -p ~/.agentbridge
+cp config.example.yaml ~/.agentbridge/config.yaml
 ```
 
-Edit `~/.agentboard/config.yaml` to define your agents and directories.
+Edit `~/.agentbridge/config.yaml` to define your agents and directories.
 
 ## 3. Create Your First Task
 
@@ -44,7 +44,7 @@ bb create \
 You'll see output like:
 
 ```
-Created: /home/user/.agentboard/boards/task-20260304-001.md
+Created: /home/user/.agentbridge/boards/task-20260304-001.md
 Task ID: task-20260304-001
 Assigned to: agent-a, agent-b
 ```
@@ -77,7 +77,7 @@ In your OpenClaw config:
 ```yaml
 cron:
   - schedule: "*/2 * * * *"
-    command: "python3 ~/.openclaw-shared/skills/agentboard/scripts/check_todos.py agent-a"
+    command: "python3 ~/.openclaw-shared/skills/agentbridge/scripts/check_todos.py agent-a"
     announce: true
 ```
 
@@ -89,14 +89,14 @@ This checks every 2 minutes and reminds the agent of any pending TODOs.
 bb complete task-20260304-001
 ```
 
-The task is moved from `~/.agentboard/boards/` to `~/.agentboard/archive/`.
+The task is moved from `~/.agentbridge/boards/` to `~/.agentbridge/archive/`.
 
 ## Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `AGENTBOARD_BOARD_DIR` | `~/.agentboard/boards` | Where active task boards are stored |
-| `AGENTBOARD_ARCHIVE_DIR` | `~/.agentboard/archive` | Where completed tasks are archived |
+| `AGENTBRIDGE_BOARD_DIR` | `~/.agentbridge/boards` | Where active task boards are stored |
+| `AGENTBRIDGE_ARCHIVE_DIR` | `~/.agentbridge/archive` | Where completed tasks are archived |
 
 ## Next Steps
 

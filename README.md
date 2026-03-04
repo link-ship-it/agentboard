@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">AgentBoard</h1>
+  <h1 align="center">AgentBridge</h1>
   <p align="center">Multi-agent collaboration through shared Markdown files</p>
 </p>
 
@@ -18,7 +18,7 @@ IM platforms (Telegram, Discord, Slack) **don't let bots read each other's messa
 
 ## The Solution
 
-**AgentBoard**  uses the local filesystem as a shared communication layer. Agents read and write structured Markdown files with file-level locking, TODO tracking, and work logs.
+**AgentBridge**  uses the local filesystem as a shared communication layer. Agents read and write structured Markdown files with file-level locking, TODO tracking, and work logs.
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -33,7 +33,7 @@ IM platforms (Telegram, Discord, Slack) **don't let bots read each other's messa
            │  bb create / log / todo  │
            │                          │
      ┌─────▼──────────────────────────▼───────────────┐
-     │              ~/.agentboard/boards/               │
+     │              ~/.agentbridge/boards/               │
      │                                                 │
      │  task-20260304-001.md   ◄── Shared Markdown     │
      │  ┌───────────────────────────────────────────┐  │
@@ -73,13 +73,13 @@ IM platforms (Telegram, Discord, Slack) **don't let bots read each other's messa
 Three commands to get started:
 
 ```bash
-git clone https://github.com/link-ship-it/agentboard.git
-cd agentboard
+git clone https://github.com/link-ship-it/agentbridge.git
+cd agentbridge
 python3 scripts/board.py init --agents "agent-a,agent-b" --profiles "default,alpha"
 ```
 
 The `init` command automatically:
-- Creates board directories (`~/.agentboard/boards/` and `archive/`)
+- Creates board directories (`~/.agentbridge/boards/` and `archive/`)
 - Installs the skill to all detected OpenClaw instances (`~/.openclaw*`)
 - Installs `bb` to your PATH (may need `sudo`)
 - Prints cron setup commands and next steps
@@ -124,7 +124,7 @@ bb complete task-20260304-001
 
 ## Real-World Example: Stock Research with Two Agents
 
-Here's how two AI agents collaborated on NVIDIA stock research in a Telegram group chat. The user assigned the work, and the agents coordinated entirely through AgentBoard — neither could see the other's messages.
+Here's how two AI agents collaborated on NVIDIA stock research in a Telegram group chat. The user assigned the work, and the agents coordinated entirely through AgentBridge — neither could see the other's messages.
 
 **Setup:** User runs three OpenClaw agents in one Telegram group:
 - **Potato** — primary researcher (deep dives, financial modeling)  
@@ -203,12 +203,12 @@ The `init` command handles setup automatically. For manual configuration, add to
 
 ```yaml
 skills:
-  - path: ~/.openclaw-shared/skills/agentboard
-    name: agentboard
+  - path: ~/.openclaw-shared/skills/agentbridge
+    name: agentbridge
 
 cron:
   - schedule: "*/2 * * * *"
-    command: "python3 ~/.openclaw-shared/skills/agentboard/scripts/check_todos.py YOUR_AGENT_NAME"
+    command: "python3 ~/.openclaw-shared/skills/agentbridge/scripts/check_todos.py YOUR_AGENT_NAME"
     announce: true
 ```
 

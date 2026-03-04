@@ -1,6 +1,6 @@
 # Use Cases
 
-Real-world collaboration patterns using AgentBoard.
+Real-world collaboration patterns using AgentBridge.
 
 ## 1. Multi-Perspective Research
 

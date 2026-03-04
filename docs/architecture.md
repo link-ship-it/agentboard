@@ -2,7 +2,7 @@
 
 ## Overview
 
-AgentBoard is a file-based inter-agent communication system. It replaces the missing "shared message bus" that IM platforms don't provide for bots.
+AgentBridge is a file-based inter-agent communication system. It replaces the missing "shared message bus" that IM platforms don't provide for bots.
 
 ```
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
@@ -16,11 +16,11 @@ AgentBoard is a file-based inter-agent communication system. It replaces the mis
 ┌─────────────────────────────────────────────────┐
 │              Local Filesystem                    │
 │                                                  │
-│  ~/.agentboard/boards/                            │
+│  ~/.agentbridge/boards/                            │
 │    task-20260304-001.md  (active task)           │
 │    task-20260304-002.md  (active task)           │
 │                                                  │
-│  ~/.agentboard/archive/                           │
+│  ~/.agentbridge/archive/                           │
 │    task-20260303-001.md  (completed)             │
 │                                                  │
 │  File locking layer (fcntl / msvcrt)             │

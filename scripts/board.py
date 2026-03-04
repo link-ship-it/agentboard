@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AgentBoard CLI — Multi-agent collaboration through shared Markdown files.
+AgentBridge CLI — Multi-agent collaboration through shared Markdown files.
 
 Commands:
   create    Create a new task board
@@ -75,20 +75,20 @@ except ImportError:
 
 # ── Configuration ────────────────────────────────────────────────────────
 
-DEFAULT_BOARD_DIR = os.path.expanduser("~/.agentboard/boards")
-DEFAULT_ARCHIVE_DIR = os.path.expanduser("~/.agentboard/archive")
+DEFAULT_BOARD_DIR = os.path.expanduser("~/.agentbridge/boards")
+DEFAULT_ARCHIVE_DIR = os.path.expanduser("~/.agentbridge/archive")
 
 
 def _board_dir() -> Path:
     """Return the boards directory, creating it if needed."""
-    p = Path(os.environ.get("AGENTBOARD_BOARD_DIR", DEFAULT_BOARD_DIR))
+    p = Path(os.environ.get("AGENTBRIDGE_BOARD_DIR", DEFAULT_BOARD_DIR))
     p.mkdir(parents=True, exist_ok=True)
     return p
 
 
 def _archive_dir() -> Path:
     """Return the archive directory, creating it if needed."""
-    p = Path(os.environ.get("AGENTBOARD_ARCHIVE_DIR", DEFAULT_ARCHIVE_DIR))
+    p = Path(os.environ.get("AGENTBRIDGE_ARCHIVE_DIR", DEFAULT_ARCHIVE_DIR))
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -407,7 +407,7 @@ def cmd_complete(args):
 
 
 def cmd_init(args):
-    """Initialize agentboard for multi-agent collaboration."""
+    """Initialize agentbridge for multi-agent collaboration."""
     agents = [a.strip() for a in args.agents.split(",") if a.strip()]
     profiles = [p.strip() for p in (args.profiles or "").split(",") if p.strip()]
     skill_source = Path(args.skill_dir or Path(__file__).resolve().parent.parent)
@@ -429,23 +429,23 @@ def cmd_init(args):
     if profiles:
         for profile in profiles:
             if profile == "default":
-                ws = home / ".openclaw" / "workspace" / "skills" / "agentboard"
+                ws = home / ".openclaw" / "workspace" / "skills" / "agentbridge"
             else:
-                ws = home / f".openclaw-{profile}" / "workspace" / "skills" / "agentboard"
+                ws = home / f".openclaw-{profile}" / "workspace" / "skills" / "agentbridge"
             workspaces.append((profile, ws))
     else:
         # Auto-detect: look for existing .openclaw* directories
         default_ws = home / ".openclaw" / "workspace"
         if default_ws.exists():
-            workspaces.append(("default", default_ws / "skills" / "agentboard"))
+            workspaces.append(("default", default_ws / "skills" / "agentbridge"))
         for d in sorted(home.glob(".openclaw-*")):
             if (d / "workspace").exists():
                 profile_name = d.name.replace(".openclaw-", "")
-                workspaces.append((profile_name, d / "workspace" / "skills" / "agentboard"))
+                workspaces.append((profile_name, d / "workspace" / "skills" / "agentbridge"))
 
     if not workspaces:
         print("Warning: No OpenClaw workspaces found. Skipping skill installation.", file=sys.stderr)
-        print("  Install manually: cp -r <agentboard-dir> ~/.openclaw/workspace/skills/agentboard", file=sys.stderr)
+        print("  Install manually: cp -r <agentbridge-dir> ~/.openclaw/workspace/skills/agentbridge", file=sys.stderr)
     else:
         skill_files = ["SKILL.md"]
         script_files = ["scripts/board.py", "scripts/check_todos.py"]
@@ -546,7 +546,7 @@ def cmd_my_todos(args):
 def main():
     parser = argparse.ArgumentParser(
         prog="bb",
-        description="AgentBoard — Multi-agent collaboration via shared Markdown files",
+        description="AgentBridge — Multi-agent collaboration via shared Markdown files",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -595,10 +595,10 @@ def main():
     p_mytodos.add_argument("--agent", required=True, help="Agent name")
 
     # init
-    p_init = sub.add_parser("init", help="Initialize agentboard for multi-agent collaboration")
+    p_init = sub.add_parser("init", help="Initialize agentbridge for multi-agent collaboration")
     p_init.add_argument("--agents", required=True, help="Comma-separated agent names (e.g. researcher,writer,reviewer)")
     p_init.add_argument("--profiles", default="", help="Comma-separated OpenClaw profiles (e.g. default,alpha,alpha2)")
-    p_init.add_argument("--skill-dir", default="", help="Path to agentboard source directory (auto-detected)")
+    p_init.add_argument("--skill-dir", default="", help="Path to agentbridge source directory (auto-detected)")
 
     args = parser.parse_args()
 
