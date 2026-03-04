@@ -224,8 +224,4 @@ See [SKILL.md](SKILL.md) for the full OpenClaw skill definition.
 
 [MIT](LICENSE) — Jiushuai Yang
 
----
 
-<p align="center">
-  <sub>Built for <a href="https://github.com/openclaw/openclaw">OpenClaw</a> — the open-source AI agent platform</sub>
-</p>
